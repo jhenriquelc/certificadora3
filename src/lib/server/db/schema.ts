@@ -1,5 +1,14 @@
 import { relations } from 'drizzle-orm';
-import { integer, pgEnum, pgTable, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core';
+import {
+	boolean,
+	integer,
+	pgEnum,
+	pgTable,
+	text,
+	timestamp,
+	unique,
+	uuid
+} from 'drizzle-orm/pg-core';
 import { user } from './auth.schema';
 
 export const eventStatus = pgEnum('event_status', ['draft', 'published', 'cancelled']);
@@ -13,6 +22,8 @@ export const event = pgTable('event', {
 	startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
 	endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
 	capacity: integer('capacity'), // null = unlimited
+	registrationClosed: boolean('registration_closed').notNull().default(false),
+	image: text('image'),
 	status: eventStatus('status').notNull().default('draft'),
 	createdById: text('created_by_id').references(() => user.id, { onDelete: 'set null' }),
 	createdAt: timestamp('created_at').defaultNow().notNull(),
@@ -32,10 +43,14 @@ export const eventRegistration = pgTable(
 			.references(() => event.id, { onDelete: 'cascade' }),
 		name: text('name').notNull(),
 		email: text('email').notNull(),
-		ra: text('ra').notNull(),
+		ra: text('ra'),
+		cpf: text('cpf'), // null for registrations created before CPF was collected
 		createdAt: timestamp('created_at').defaultNow().notNull()
 	},
-	(table) => [unique('event_registration_event_ra_unique').on(table.eventId, table.ra)]
+	(table) => [
+		unique('event_registration_event_ra_unique').on(table.eventId, table.ra),
+		unique('event_registration_event_cpf_unique').on(table.eventId, table.cpf)
+	]
 );
 
 export const eventRelations = relations(event, ({ one, many }) => ({

@@ -69,17 +69,17 @@ Regras:
 
 ### Modelo de dados e papéis
 
-| Papel             | Como existe                                                                      | Pode                                                                                                   |
-| ----------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Visitante**     | Sem conta. Cada inscrição é uma linha em `event_registration` (nome, e-mail, RA) | Ver eventos publicados e se inscrever                                                                  |
-| **Usuário**       | `user.role = 'user'`                                                             | Tudo do visitante + criar, editar e cancelar **qualquer** evento e ver os inscritos de qualquer evento |
-| **Administrador** | `user.role = 'admin'`                                                            | Tudo do usuário + cadastrar, inativar e reativar usuários (única diferença)                            |
+| Papel             | Como existe                                                                                             | Pode                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Visitante**     | Sem conta. Cada inscrição é uma linha em `event_registration` (nome, e-mail, CPF e RA quando aplicável) | Ver eventos publicados e se inscrever                                                                  |
+| **Usuário**       | `user.role = 'user'`                                                                                    | Tudo do visitante + criar, editar e cancelar **qualquer** evento e ver os inscritos de qualquer evento |
+| **Administrador** | `user.role = 'admin'`                                                                                   | Tudo do usuário + cadastrar, inativar e reativar usuários (única diferença)                            |
 
 - **`user`** (Better Auth): `role` é um `additionalField` com `input: false`, então o cliente não consegue defini-lo. A coluna `image` existe porque faz parte do núcleo do Better Auth e não pode ser removida, mas fica sem uso. Não use o plugin `admin` do Better Auth, porque ele adiciona campos de banimento que o projeto não quer.
 - **Inativação (soft delete):** contas nunca são apagadas. `deactivateUser` preenche `user.deactivatedAt` e encerra as sessões abertas; `reactivateUser` limpa o campo. Conta inativa não consegue fazer login (hook `session.create.before` em `auth.ts`) e é ignorada em `hooks.server.ts`. Para listar só contas ativas, filtre por `isNull(user.deactivatedAt)`. O `pnpm db:seed` reativa o admin se ele estiver inativo e redefine a senha dele para o `ADMIN_PASSWORD` do `.env`.
 - **Cadastro de usuários:** o cadastro público está desligado (`disableSignUp`). Contas são criadas por `createUser` em `$lib/server/users.ts`, que não abre sessão (o admin continua logado). O primeiro admin vem de `pnpm db:seed`.
-- **`event`**: `title`, `slug` (único), `description`, `location`, `startsAt`, `endsAt`, `capacity` (vazio = sem limite), `status` (`draft | published | cancelled`) e `createdById`, que continua apontando para o autor mesmo se a conta dele for inativada.
-- **`event_registration`**: `eventId` (apagada junto com o evento), `name`, `email` e `ra`. O RA é `text` e é único por evento. O formato do RA e o limite de vagas são validados na form action.
+- **`event`**: `title`, `slug` (único), `description`, `location`, `startsAt`, `endsAt`, `capacity` (vazio = sem limite), `status` (`draft | published | cancelled`), `registrationClosed` (encerramento manual), `image` (opcional) e `createdById`, que continua apontando para o autor mesmo se a conta dele for inativada.
+- **`event_registration`**: `eventId` (apagada junto com o evento), `name`, `email`, `cpf` e `ra`. CPF e RA são únicos por evento. Inscrições novas exigem CPF e o RA é obrigatório para estudantes da UTFPR. O formato dos documentos e o limite de vagas são validados no servidor.
 - **Permissões** são verificadas no servidor (`load` e actions) com `locals.user?.role`.
 
 ## 4. Telas e UI
