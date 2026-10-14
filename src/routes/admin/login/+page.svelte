@@ -1,31 +1,45 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import type { ActionData } from './$types';
-	import { Section } from 'flowbite-svelte-blocks';
-	import { Button, Card, Heading, Label, Input, P } from 'flowbite-svelte';
+	import { Alert, Button, Card, Heading, Input, Label } from 'flowbite-svelte';
+	import MDHeader from '$lib/components/MDHeader.svelte';
+	import type { PageProps } from './$types';
 
-	let { form }: { form: ActionData } = $props();
+	let { form }: PageProps = $props();
 </script>
 
-<Section>
-	<Card class="mx-auto p-4 sm:p-6 md:p-8">
-		<Heading tag="h1" class="mb-6">Login</Heading>
-		<form method="post" action="?/signInEmail" use:enhance>
-			<div class="mb-6">
-				<Label class="mb-2">E-mail</Label>
+<svelte:head><title>Entrar | Meninas Digitais UTFPR-CP</title></svelte:head>
+<MDHeader />
+
+<main class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+	<Card class="max-w-none border-primary-200 shadow-none">
+		<Heading tag="h1" class="mb-5 text-3xl">Entrar</Heading>
+		<form method="post" action="?/signInEmail" use:enhance class="space-y-5">
+			{#if form?.message}<Alert color="red">{form.message}</Alert>{/if}
+			<div>
+				<Label for="login-email" class="mb-1">E-mail</Label>
 				<Input
+					id="login-email"
 					type="email"
 					name="email"
-					class="placeholder:text-gray-400"
-					placeholder="fulano@exemplo.com"
+					value={form?.email ?? ''}
+					autocomplete="username"
+					required
+					maxlength={254}
 				/>
 			</div>
-			<div class="mb-6">
-				<Label class="mb-2">Senha</Label>
-				<Input type="password" name="password" />
+			<div>
+				<Label for="login-password" class="mb-1">Senha</Label>
+				<Input
+					id="login-password"
+					type="password"
+					name="password"
+					autocomplete="current-password"
+					required
+				/>
 			</div>
-			<Button type="submit">Continuar</Button>
+			<div class="flex justify-center">
+				<Button type="submit" class="w-full sm:w-auto">Entrar</Button>
+			</div>
 		</form>
-		<P class="mt-2 text-red-700">{form?.message ?? ''}</P>
 	</Card>
-</Section>
+</main>
