@@ -12,6 +12,7 @@ const event: EventSummary = {
 	startsAt: new Date('2026-11-26T12:00:00Z'),
 	endsAt: new Date('2026-11-26T13:00:00Z'),
 	capacity: null,
+	registrationClosed: false,
 	registrationCount: 0
 };
 
@@ -21,7 +22,7 @@ describe('getRegistrationState', () => {
 		expect(getRegistrationState({ ...event, startsAt: now }, now)).toBe('closed');
 		expect(getRegistrationState({ ...event, status: 'draft' }, now)).toBe('closed');
 		expect(getRegistrationState({ ...event, status: 'cancelled' }, now)).toBe('cancelled');
-		expect(getRegistrationState({ ...event, capacity: 0 }, now)).toBe('closed');
+		expect(getRegistrationState({ ...event, registrationClosed: true }, now)).toBe('closed');
 		expect(getRegistrationState({ ...event, capacity: 2, registrationCount: 2 }, now)).toBe('full');
 	});
 });

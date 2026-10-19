@@ -10,12 +10,18 @@ export type EventSummary = {
 	endsAt: Date;
 	status: 'draft' | 'published' | 'cancelled';
 	capacity: number | null;
+	registrationClosed: boolean;
 	registrationCount: number;
 };
 
-export function getRegistrationState(event: EventSummary, now: Date) {
+type RegistrationStateInputs = Pick<
+	EventSummary,
+	'status' | 'startsAt' | 'capacity' | 'registrationClosed' | 'registrationCount'
+>;
+
+export function getRegistrationState(event: RegistrationStateInputs, now: Date) {
 	if (event.status === 'cancelled') return 'cancelled';
-	if (event.status !== 'published' || event.startsAt <= now || event.capacity === 0)
+	if (event.status !== 'published' || event.startsAt <= now || event.registrationClosed)
 		return 'closed';
 	if (event.capacity !== null && event.registrationCount >= event.capacity) return 'full';
 	return 'open';
