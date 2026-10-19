@@ -1,6 +1,6 @@
 # Certificadora 3
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum.
+Plataforma de divulgação de eventos e gestão de inscrições do projeto de extensão Meninas Digitais UTFPR-CP.
 
 Stack: SvelteKit 2 + Svelte 5, TypeScript, Tailwind CSS v4 + Flowbite-Svelte, Drizzle ORM + PostgreSQL, Better Auth, Vitest e Storybook.
 
@@ -54,6 +54,17 @@ banco com `schema.ts`. Antes de aplicá-las fora do ambiente local, faça backup
 SQL e teste a migração em um ambiente equivalente. Não misture `db:push` e migrações versionadas
 no mesmo ambiente compartilhado, pois alterações feitas por `push` não ficam registradas no
 histórico de migrações.
+
+## Inscrições e imagens
+
+O formulário de inscrição pede CPF e, para estudantes da UTFPR, RA. Inscrições antigas
+mantêm o RA e podem não ter CPF. Após atualizar o código, sincronize o banco de
+desenvolvimento com `pnpm db:push`. As imagens de eventos são opcionais e aceitam PNG
+ou JPEG de até 400 KB.
+
+Para habilitar a verificação humana na inscrição, configure `TURNSTILE_SITE_KEY` e
+`TURNSTILE_SECRET` para o domínio do site. É possível testar localmente com as duas
+chaves vazias. Configure ambas antes de disponibilizar o formulário em produção.
 
 ## Qualidade
 
