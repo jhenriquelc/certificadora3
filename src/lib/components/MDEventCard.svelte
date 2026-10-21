@@ -13,11 +13,13 @@
 		event,
 		now,
 		href,
+		imageSrc,
 		registrationHref
 	}: {
 		event: EventSummary;
 		now: Date;
 		href?: string;
+		imageSrc?: string;
 		registrationHref?: string;
 	} = $props();
 
@@ -25,7 +27,11 @@
 </script>
 
 <Card class="max-w-none gap-4 border-primary-200 shadow-none sm:flex-row sm:items-start">
-	<MDEventImage class="h-24 w-24 shrink-0 sm:h-28 sm:w-28" />
+	<MDEventImage
+		src={imageSrc}
+		alt={'Imagem de divulgação de ' + event.title}
+		class="h-24 w-24 shrink-0 sm:h-28 sm:w-28"
+	/>
 	<div class="min-w-0 flex-1 space-y-2">
 		<Heading tag="h2" class="text-xl wrap-break-word text-primary-950">
 			{#if href}
@@ -42,7 +48,7 @@
 				>{eventDate.format(event.startsAt)}, {eventTime.format(event.startsAt)}</time
 			>
 			<span>{event.location}</span>
-			<Badge color={registration === 'open' ? 'green' : 'dark'}>
+			<Badge color={registration === 'open' ? 'green' : 'gray'}>
 				{event.status === 'draft' ? 'Rascunho' : registrationLabels[registration]}
 			</Badge>
 		</div>

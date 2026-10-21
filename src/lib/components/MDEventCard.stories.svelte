@@ -13,6 +13,7 @@
 		endsAt: new Date('2026-12-05T18:00:00Z'),
 		status: 'published' as const,
 		capacity: 25,
+		registrationClosed: false,
 		registrationCount: 0
 	};
 
