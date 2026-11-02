@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { A, Alert, Button, Heading, Input, Label, P, Radio } from 'flowbite-svelte';
+	import { A, Alert, Button, Card, Heading, Input, Label, P, Radio } from 'flowbite-svelte';
 	import MDHeader from '$lib/components/MDHeader.svelte';
 	import MDEventCard from '$lib/components/MDEventCard.svelte';
 	import { getRegistrationState, registrationLabels } from '$lib/events';
@@ -109,74 +109,77 @@
 	{:else if !data.verification.available}
 		<Alert color="gray">Inscrições temporariamente indisponíveis.</Alert>
 	{:else}
-		<form
-			class="space-y-5"
-			method="post"
-			action="?/register"
-			use:enhance={() => {
-				submitting = true;
-				return async ({ update }) => {
-					try {
-						await update({ reset: false });
-					} finally {
-						submitting = false;
-						widgetError = false;
-						resetChallenge?.();
-					}
-				};
-			}}
-		>
-			{#if form?.message}<Alert color="red">{form.message}</Alert>{/if}
-			<div>
-				<Label for="registration-name" class="mb-1">Nome completo</Label>
-				<Input id="registration-name" name="name" required maxlength={120} autocomplete="name" />
-			</div>
-			<div>
-				<Label for="registration-email" class="mb-1">E-mail para certificado</Label>
-				<Input
-					id="registration-email"
-					name="email"
-					type="email"
-					required
-					maxlength={254}
-					autocomplete="email"
-				/>
-			</div>
-			<div>
-				<Label for="registration-cpf" class="mb-1">CPF para certificado</Label>
-				<Input id="registration-cpf" name="cpf" inputmode="numeric" required maxlength={14} />
-			</div>
-			<fieldset>
-				<legend class="mb-2 font-medium text-primary-950">Você estuda na UTFPR?</legend>
-				<div class="flex flex-wrap gap-4">
-					<Radio name="student" value="yes" bind:group={student} required>Sim</Radio>
-					<Radio name="student" value="no" bind:group={student}>Não</Radio>
-				</div>
-			</fieldset>
-			<div class:hidden={student === 'no'}>
-				<Label for="registration-ra" class="mb-1">Registro Acadêmico (RA)</Label>
-				<Input
-					id="registration-ra"
-					name="ra"
-					inputmode="numeric"
-					pattern={'[0-9]{1,20}'}
-					maxlength={20}
-					required={student === 'yes'}
-					disabled={student === 'no'}
-				/>
-				<P class="mt-1 text-sm text-primary-900">Obrigatório para estudantes da UTFPR.</P>
-			</div>
-			{#if data.verification.sitekey}
-				<fieldset class="max-w-full rounded-xl border border-primary-200 p-2 sm:p-3">
-					<legend class="px-1 font-medium">Verificação humana</legend>
-					<div {@attach setupChallenge}></div>
-					{#if widgetError}<Alert color="red"
-							>Não foi possível carregar a verificação. Recarregue a página e tente novamente.</Alert
-						>{/if}
-				</fieldset>
-			{/if}
-			<Button type="submit" disabled={submitting || widgetError} class="w-full">Inscrever-se</Button
+		<Card size="xl" shadow="sm" class="rounded-2xl border-primary-200 p-5 sm:p-6">
+			<form
+				class="space-y-5"
+				method="post"
+				action="?/register"
+				use:enhance={() => {
+					submitting = true;
+					return async ({ update }) => {
+						try {
+							await update({ reset: false });
+						} finally {
+							submitting = false;
+							widgetError = false;
+							resetChallenge?.();
+						}
+					};
+				}}
 			>
-		</form>
+				{#if form?.message}<Alert color="red">{form.message}</Alert>{/if}
+				<div>
+					<Label for="registration-name" class="mb-1">Nome completo</Label>
+					<Input id="registration-name" name="name" required maxlength={120} autocomplete="name" />
+				</div>
+				<div>
+					<Label for="registration-email" class="mb-1">E-mail para certificado</Label>
+					<Input
+						id="registration-email"
+						name="email"
+						type="email"
+						required
+						maxlength={254}
+						autocomplete="email"
+					/>
+				</div>
+				<div>
+					<Label for="registration-cpf" class="mb-1">CPF para certificado</Label>
+					<Input id="registration-cpf" name="cpf" inputmode="numeric" required maxlength={14} />
+				</div>
+				<fieldset>
+					<legend class="mb-2 font-medium text-primary-950">Você estuda na UTFPR?</legend>
+					<div class="flex flex-wrap gap-4">
+						<Radio name="student" value="yes" bind:group={student} required>Sim</Radio>
+						<Radio name="student" value="no" bind:group={student}>Não</Radio>
+					</div>
+				</fieldset>
+				<div class:hidden={student === 'no'}>
+					<Label for="registration-ra" class="mb-1">Registro Acadêmico (RA)</Label>
+					<Input
+						id="registration-ra"
+						name="ra"
+						inputmode="numeric"
+						pattern={'[0-9]{1,20}'}
+						maxlength={20}
+						required={student === 'yes'}
+						disabled={student === 'no'}
+					/>
+					<P class="mt-1 text-sm text-primary-900">Obrigatório para estudantes da UTFPR.</P>
+				</div>
+				{#if data.verification.sitekey}
+					<fieldset class="max-w-full rounded-xl border border-primary-200 p-2 sm:p-3">
+						<legend class="px-1 font-medium">Verificação humana</legend>
+						<div {@attach setupChallenge}></div>
+						{#if widgetError}<Alert color="red"
+								>Não foi possível carregar a verificação. Recarregue a página e tente novamente.</Alert
+							>{/if}
+					</fieldset>
+				{/if}
+				<Button type="submit" disabled={submitting || widgetError} class="w-full"
+					>Inscrever-se</Button
+				>
+			</form>
+		</Card>
 	{/if}
 </main>

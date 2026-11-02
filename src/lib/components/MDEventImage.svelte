@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { ImageOutline } from 'flowbite-svelte-icons';
+
 	let {
 		class: className = '',
 		src,
@@ -16,17 +18,6 @@
 	{#if src}
 		<img {src} {alt} class="h-full w-full object-cover" />
 	{:else}
-		<svg
-			class="h-3/5 max-h-24 w-3/5 max-w-24"
-			viewBox="0 0 64 64"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2.5"
-			stroke-linejoin="round"
-		>
-			<rect x="7" y="7" width="50" height="50" rx="4" />
-			<circle cx="25" cy="23" r="5" />
-			<path d="m7 43 15-14 18 18m-8-8 11-11 14 14" />
-		</svg>
+		<ImageOutline aria-hidden="true" class="size-10 text-primary-700 sm:size-12" />
 	{/if}
 </div>

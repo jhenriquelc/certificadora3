@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { A, Button, Heading, P } from 'flowbite-svelte';
+	import { A, Button, Card, Heading, P } from 'flowbite-svelte';
+	import { SearchOutline } from 'flowbite-svelte-icons';
 	import MDHeader from '$lib/components/MDHeader.svelte';
 	import MDEventCard from '$lib/components/MDEventCard.svelte';
 	import type { EventSummary } from '$lib/events';
@@ -13,15 +14,21 @@
 <MDHeader signedIn={data.signedIn} />
 
 <main class="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-	<div class="rounded-2xl bg-primary-100 px-5 py-8 sm:px-8">
+	<Card
+		size="xl"
+		shadow="sm"
+		class="rounded-2xl border-primary-200 bg-primary-100 px-5 py-8 sm:px-8"
+	>
 		<Heading tag="h1" class="text-3xl text-primary-950 sm:text-4xl">
 			Meninas Digitais: participe de eventos
 		</Heading>
-	</div>
+	</Card>
 	<section aria-label="Próximos eventos" class="space-y-4">
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<Heading tag="h2" class="text-2xl">Próximos eventos</Heading>
-			<Button href={resolve('/arquivo')} color="alternative">Buscar um evento</Button>
+			<Button href={resolve('/arquivo')} color="alternative" class="gap-2">
+				<SearchOutline aria-hidden="true" class="size-4 shrink-0" /> Buscar um evento
+			</Button>
 		</div>
 		{@render eventCards(data.events.upcoming, 'Nenhum evento programado no momento.')}
 	</section>
