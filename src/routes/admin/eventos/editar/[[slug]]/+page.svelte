@@ -5,15 +5,15 @@
 		A,
 		Alert,
 		Button,
-		Card,
 		Checkbox,
 		Fileupload,
-		Heading,
 		Input,
 		Label,
 		P,
 		Textarea
 	} from 'flowbite-svelte';
+	import { CalendarEditOutline } from 'flowbite-svelte-icons';
+	import MDFormCard from '$lib/components/MDFormCard.svelte';
 	import MDHeader from '$lib/components/MDHeader.svelte';
 	import MDEventImage from '$lib/components/MDEventImage.svelte';
 	import type { PageProps } from './$types';
@@ -31,9 +31,9 @@
 
 <main class="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 sm:py-12">
 	<A href={back} class="text-brand-purple underline">Voltar</A>
-	<Heading tag="h1" class="text-3xl">{title}</Heading>
-	{#if form?.message}<Alert color="red">{form.message}</Alert>{/if}
-	<Card class="max-w-none border-primary-200 shadow-none">
+	<MDFormCard {title}>
+		{#snippet icon()}<CalendarEditOutline class="size-6" />{/snippet}
+		{#if form?.message}<Alert color="red" class="mb-5">{form.message}</Alert>{/if}
 		<form method="post" action="?/save" enctype="multipart/form-data" use:enhance class="space-y-5">
 			<div>
 				<Label for="event-title" class="mb-1">Nome do evento</Label>
@@ -73,7 +73,8 @@
 					class="h-24 w-24"
 				/>
 			</div>
-			<div class="grid gap-4 sm:grid-cols-2">
+			<fieldset class="grid gap-4 rounded-xl border border-primary-200 p-4 sm:grid-cols-2">
+				<legend class="px-2 font-bold text-primary-950">Data e horário</legend>
 				<div>
 					<Label for="event-start-date" class="mb-1">Data de início</Label>
 					<Input
@@ -114,7 +115,7 @@
 						required
 					/>
 				</div>
-			</div>
+			</fieldset>
 			<div>
 				<Label for="event-location" class="mb-1">Local do evento</Label>
 				<Input
@@ -136,7 +137,9 @@
 					value={values?.capacity ?? ''}
 				/>
 			</div>
-			<div class="flex flex-wrap items-center justify-between gap-4">
+			<div
+				class="flex flex-wrap items-center justify-between gap-4 border-t border-primary-100 pt-5"
+			>
 				<Checkbox name="registrationOpen" checked={values?.registrationOpen ?? true}
 					>Inscrições abertas</Checkbox
 				>
@@ -157,5 +160,5 @@
 				</form>
 			</details>
 		{/if}
-	</Card>
+	</MDFormCard>
 </main>
