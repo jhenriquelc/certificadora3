@@ -12,7 +12,6 @@ const eventFields = {
 	description: event.description,
 	location: event.location,
 	startsAt: event.startsAt,
-	endsAt: event.endsAt,
 	status: event.status,
 	capacity: event.capacity,
 	registrationClosed: event.registrationClosed,
@@ -99,15 +98,12 @@ export async function searchEvents(url: URL, { publicOnly = true } = {}) {
 
 export function eventFormValues(record: Awaited<ReturnType<typeof loadEvent>>) {
 	const start = eventDateFields(record.startsAt);
-	const end = eventDateFields(record.endsAt);
 	return {
 		title: record.title,
 		description: record.description,
 		location: record.location,
 		startDate: start.date,
 		startTime: start.time,
-		endDate: end.date,
-		endTime: end.time,
 		capacity: record.capacity?.toString() ?? '',
 		registrationOpen: !record.registrationClosed
 	};

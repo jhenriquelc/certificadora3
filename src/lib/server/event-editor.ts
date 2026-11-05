@@ -10,14 +10,11 @@ export async function validateEvent(form: FormData) {
 		location: field(form, 'location'),
 		startDate: field(form, 'startDate'),
 		startTime: field(form, 'startTime'),
-		endDate: field(form, 'endDate'),
-		endTime: field(form, 'endTime'),
 		capacity: field(form, 'capacity'),
 		registrationOpen: form.has('registrationOpen')
 	};
 
 	const startsAt = toEventDateTime(values.startDate, values.startTime);
-	const endsAt = toEventDateTime(values.endDate, values.endTime);
 	const capacity = values.capacity === '' ? null : Number(values.capacity);
 
 	if (
@@ -32,9 +29,9 @@ export async function validateEvent(form: FormData) {
 			values
 		};
 	}
-	if (!startsAt || !endsAt || endsAt <= startsAt) {
+	if (!startsAt) {
 		return {
-			message: 'Informe datas e horários válidos. O término deve ser posterior ao início.',
+			message: 'Informe uma data e um horário válidos para o evento.',
 			values
 		};
 	}
@@ -53,7 +50,6 @@ export async function validateEvent(form: FormData) {
 			description: values.description,
 			location: values.location,
 			startsAt,
-			endsAt,
 			capacity,
 			registrationClosed: !values.registrationOpen,
 			image: image ?? (form.has('removeImage') ? null : undefined)

@@ -7,7 +7,6 @@ export type EventSummary = {
 	description: string;
 	location: string;
 	startsAt: Date;
-	endsAt: Date;
 	status: 'draft' | 'published' | 'cancelled';
 	capacity: number | null;
 	registrationClosed: boolean;

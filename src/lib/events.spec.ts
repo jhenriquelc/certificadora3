@@ -10,7 +10,6 @@ const event: EventSummary = {
 	location: 'UTFPR',
 	status: 'published',
 	startsAt: new Date('2026-11-26T12:00:00Z'),
-	endsAt: new Date('2026-11-26T13:00:00Z'),
 	capacity: null,
 	registrationClosed: false,
 	registrationCount: 0

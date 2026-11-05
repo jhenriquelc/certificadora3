@@ -29,9 +29,14 @@ export const actions: Actions = {
 				.returning({ id: event.id });
 			if (!updated) error(404, 'Não foi encontrado um evento ativo para editar.');
 		} else {
-			await db
-				.insert(event)
-				.values({ ...result.record, slug, status: 'published', createdById: member.id });
+			await db.insert(event).values({
+				...result.record,
+				// New events use one timestamp, but the legacy column still requires a value.
+				endsAt: result.record.startsAt,
+				slug,
+				status: 'published',
+				createdById: member.id
+			});
 		}
 		redirect(303, '/admin/eventos/' + slug);
 	},

@@ -76,7 +76,7 @@
 			<fieldset class="grid gap-4 rounded-xl border border-primary-200 p-4 sm:grid-cols-2">
 				<legend class="px-2 font-bold text-primary-950">Data e horário</legend>
 				<div>
-					<Label for="event-start-date" class="mb-1">Data de início</Label>
+					<Label for="event-start-date" class="mb-1">Data do evento</Label>
 					<Input
 						id="event-start-date"
 						name="startDate"
@@ -86,32 +86,12 @@
 					/>
 				</div>
 				<div>
-					<Label for="event-start-time" class="mb-1">Horário de início</Label>
+					<Label for="event-start-time" class="mb-1">Horário do evento</Label>
 					<Input
 						id="event-start-time"
 						name="startTime"
 						type="time"
 						value={values?.startTime ?? ''}
-						required
-					/>
-				</div>
-				<div>
-					<Label for="event-end-date" class="mb-1">Data de término</Label>
-					<Input
-						id="event-end-date"
-						name="endDate"
-						type="date"
-						value={values?.endDate ?? ''}
-						required
-					/>
-				</div>
-				<div>
-					<Label for="event-end-time" class="mb-1">Horário de término</Label>
-					<Input
-						id="event-end-time"
-						name="endTime"
-						type="time"
-						value={values?.endTime ?? ''}
 						required
 					/>
 				</div>

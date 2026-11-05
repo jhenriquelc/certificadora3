@@ -31,7 +31,7 @@
 						<CalendarMonthOutline
 							aria-hidden="true"
 							class="size-5 shrink-0 text-brand-purple"
-						/>Data de início
+						/>Data
 					</dt>
 					<dd>
 						<time datetime={event.startsAt.toISOString()}>{eventDate.format(event.startsAt)}</time>
@@ -42,11 +42,7 @@
 						<ClockOutline aria-hidden="true" class="size-5 shrink-0 text-brand-purple" />Horário
 					</dt>
 					<dd>
-						{eventTime.format(event.startsAt)} a {eventTime.format(event.endsAt)}{eventDate.format(
-							event.startsAt
-						) !== eventDate.format(event.endsAt)
-							? ' (' + eventDate.format(event.endsAt) + ')'
-							: ''}
+						<time datetime={event.startsAt.toISOString()}>{eventTime.format(event.startsAt)}</time>
 					</dd>
 				</div>
 				<div>

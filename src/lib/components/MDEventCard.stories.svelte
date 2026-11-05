@@ -10,7 +10,6 @@
 		description: 'Primeiros passos com programação em uma oficina prática.',
 		location: 'UTFPR, Cornélio Procópio',
 		startsAt: new Date('2026-12-05T16:00:00Z'),
-		endsAt: new Date('2026-12-05T18:00:00Z'),
 		status: 'published' as const,
 		capacity: 25,
 		registrationClosed: false,
