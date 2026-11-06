@@ -4,6 +4,7 @@
 	import { A, Alert, Button, Card, Heading, Input, Label, P, Radio } from 'flowbite-svelte';
 	import MDHeader from '$lib/components/MDHeader.svelte';
 	import MDEventCard from '$lib/components/MDEventCard.svelte';
+	import { formatCpf, normalizeCpf } from '$lib/cpf';
 	import { getRegistrationState, registrationLabels } from '$lib/events';
 	import type { PageProps } from './$types';
 
@@ -24,10 +25,36 @@
 
 	let { data, form }: PageProps = $props();
 	let student = $state('');
+	let cpf = $state('');
+	let cpfTouched = $state(false);
+	const invalidCpf = $derived(Boolean(cpf && !normalizeCpf(cpf)));
+	const showCpfError = $derived(invalidCpf && (cpfTouched || cpf.length === 14));
+	const cpfMessage = 'Informe um CPF válido com 11 dígitos.';
 	let widgetError = $state(false);
 	let submitting = $state(false);
 	let resetChallenge: (() => void) | undefined;
 	const registration = $derived(getRegistrationState(data.event, data.now));
+
+	function handleCpfInput(event: Event) {
+		const input = event.currentTarget as HTMLInputElement;
+		const raw = input.value;
+		const digitsBeforeCaret = raw
+			.slice(0, input.selectionStart ?? raw.length)
+			.replace(/\D/g, '').length;
+		const formatted = formatCpf(raw);
+		if (raw !== formatted) {
+			const caret = Math.min(digitsBeforeCaret, formatted.replace(/\D/g, '').length);
+			let position = 0;
+			let digits = 0;
+			while (digits < caret) {
+				if (/\d/.test(formatted[position++])) digits++;
+			}
+			input.value = formatted;
+			input.setSelectionRange(position, position);
+		}
+		cpf = formatted;
+		input.setCustomValidity(formatted && !normalizeCpf(formatted) ? cpfMessage : '');
+	}
 
 	function setupChallenge(element: HTMLElement) {
 		const sitekey = data.verification.sitekey;
@@ -145,7 +172,29 @@
 				</div>
 				<div>
 					<Label for="registration-cpf" class="mb-1">CPF para certificado</Label>
-					<Input id="registration-cpf" name="cpf" inputmode="numeric" required maxlength={14} />
+					<Input
+						id="registration-cpf"
+						name="cpf"
+						inputmode="numeric"
+						required
+						value={cpf}
+						placeholder="000.000.000-00"
+						color={showCpfError ? 'red' : 'default'}
+						aria-invalid={showCpfError}
+						aria-describedby={showCpfError ? 'registration-cpf-error' : undefined}
+						oninput={handleCpfInput}
+						onblur={() => {
+							cpfTouched = true;
+						}}
+						oninvalid={() => {
+							cpfTouched = true;
+						}}
+					/>
+					{#if showCpfError}
+						<P id="registration-cpf-error" class="mt-1 text-sm text-red-700" role="alert"
+							>{cpfMessage}</P
+						>
+					{/if}
 				</div>
 				<fieldset>
 					<legend class="mb-2 font-medium text-primary-950">Você estuda na UTFPR?</legend>

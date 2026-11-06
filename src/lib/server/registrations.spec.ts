@@ -1,15 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { normalizeCpf, validateRegistration } from './registrations';
+import { validateRegistration } from './registrations';
 
 vi.mock('$lib/server/db', () => ({ db: {} }));
 
 describe('registration form', () => {
-	it('normalizes a valid CPF and rejects invalid check digits and repeated digits', () => {
-		expect(normalizeCpf('529.982.247-25')).toBe('52998224725');
-		expect(normalizeCpf('529.982.247-26')).toBeNull();
-		expect(normalizeCpf('11111111111')).toBeNull();
-	});
-
 	it('requires RA only for students and ignores a stale value for other participants', () => {
 		const form = new FormData();
 		form.set('name', 'Pessoa de Teste');
@@ -21,5 +15,7 @@ describe('registration form', () => {
 		expect(validateRegistration(form)).toHaveProperty('record.ra', '0123456');
 		form.set('student', 'no');
 		expect(validateRegistration(form)).toHaveProperty('record.ra', null);
+		form.set('cpf', '529.982.247-26');
+		expect(validateRegistration(form)).toEqual({ message: 'Informe um CPF válido.' });
 	});
 });
