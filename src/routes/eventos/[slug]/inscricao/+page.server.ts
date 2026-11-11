@@ -3,7 +3,7 @@ import { loadEvent } from '$lib/server/events';
 import { registerForEvent, validateRegistration } from '$lib/server/registrations';
 import {
 	registrationChallenge,
-	turnstileSiteKey,
+	registrationChallengeSettings,
 	verifyRegistrationChallenge
 } from '$lib/server/turnstile';
 import type { Actions, PageServerLoad } from './$types';
@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ params, locals, cookies, url }) => 
 	signedIn: Boolean(locals.user),
 	confirmed:
 		cookies.get('recent_registration') === params.slug && url.searchParams.has('confirmada'),
-	sitekey: turnstileSiteKey(),
+	verification: registrationChallengeSettings(),
 	challenge: registrationChallenge
 });
 
