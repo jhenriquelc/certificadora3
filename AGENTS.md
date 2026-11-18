@@ -86,11 +86,19 @@ Regras:
 
 Telas atuais:
 
-| Rota                                                    | Descrição                                 | Estado                  |
-| ------------------------------------------------------- | ----------------------------------------- | ----------------------- |
-| `/`                                                     | Home: `MDHeader` + conteúdo provisório    | Provisória              |
-| `/arquivo`                                              | "Eventos Passados" (já linkada na navbar) | **Ainda não existe**    |
-| `/demo`, `/demo/better-auth`, `/demo/better-auth/login` | Demo do template para login e cadastro    | Para remover/substituir |
+| Rota                             | Descrição                                            |
+| -------------------------------- | ---------------------------------------------------- |
+| `/`                              | Próximos eventos e eventos anteriores                |
+| `/arquivo`                       | Busca e arquivo de eventos publicados                |
+| `/eventos/[slug]`                | Detalhes do evento                                   |
+| `/eventos/[slug]/inscricao`      | Formulário de inscrição                              |
+| `/admin/login`                   | Entrada de membros do projeto e administradores      |
+| `/admin`                         | Painel de eventos                                    |
+| `/admin/eventos/[slug]`          | Lista de inscritos e relatório CSV                   |
+| `/admin/eventos/editar/[[slug]]` | Criação e edição de eventos                          |
+| `/admin/usuarios`                | Gestão de usuários, exclusiva para administradores   |
+| `/admin/usuarios/adicionar`      | Cadastro de usuários, exclusivo para administradores |
+| `/demo`                          | Exemplo do template                                  |
 
 Regras de tela:
 
@@ -167,10 +175,7 @@ Uma tarefa só está **pronta** quando:
 
 - O `pnpm auth:schema` falha no Node 20 (`Object.groupBy`). Use Node 22+. O arquivo gerado sai com aspas duplas, então rode `pnpm format` depois.
 - O `drizzle-kit push` pede confirmação interativa quando uma tabela some e outra aparece (ex.: `task` → `event`). Isso também quebra o `db:push --force` do container `app`. Nesses casos, apague a tabela antiga antes ou rode o push num terminal interativo.
-- As telas de `/demo/better-auth` ainda têm o botão "Register", que agora falha porque o cadastro público está desligado.
-- As telas de eventos (`/eventos`, `/painel`) e de administração (`/admin/usuarios`) ainda não existem.
-- A rota `/arquivo` está linkada no `MDHeader`, mas não existe (dá 404). O `NavLi` usa `href` sem `resolve()`.
-- A descrição do projeto no README ainda é _lorem ipsum_.
+- A verificação de inscrições em produção requer as duas chaves do Turnstile descritas no `.env.example`.
 
 ## 10. Ferramentas do MCP do Svelte
 

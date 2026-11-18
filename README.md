@@ -55,6 +55,13 @@ SQL e teste a migração em um ambiente equivalente. Não misture `db:push` e mi
 no mesmo ambiente compartilhado, pois alterações feitas por `push` não ficam registradas no
 histórico de migrações.
 
+## Navegação
+
+- `/` mostra próximos eventos e eventos anteriores. Use `/arquivo` para buscar por nome ou por período.
+- `/eventos/[slug]` mostra os detalhes do evento e leva ao formulário em `/eventos/[slug]/inscricao`.
+- `/admin/login` dá acesso ao painel em `/admin`, onde membros do projeto publicam e administram eventos e consultam a lista de inscritos.
+- `/admin/usuarios` é a área de cadastro, inativação e reativação de usuários. O acesso é exclusivo para administradores.
+
 ## Inscrições e imagens
 
 O formulário de inscrição pede CPF e, para estudantes da UTFPR, RA. Inscrições antigas
@@ -64,7 +71,8 @@ ou JPEG de até 400 KB.
 
 Para habilitar a verificação humana na inscrição, configure `TURNSTILE_SITE_KEY` e
 `TURNSTILE_SECRET` para o domínio do site. É possível testar localmente com as duas
-chaves vazias. Configure ambas antes de disponibilizar o formulário em produção.
+chaves vazias. Em produção, o formulário de inscrição fica indisponível até que as
+duas chaves sejam configuradas.
 
 ## Qualidade
 
