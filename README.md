@@ -2,6 +2,13 @@
 
 O site da equipe Meninas Digitais UTFPR-CP divulga os eventos do projeto de extensão no campus Cornélio Procópio. Visitantes se inscrevem pelo site e a equipe acompanha a lista de inscritos no painel.
 
+## Equipe
+
+- João Henrique L. Corrêa [(@jhenriquelc)](https://github.com/jhenriquelc)
+- Juliano [(@JulianoMXM)](https://github.com/JulianoMXM)
+- Pedro Henrique Sauné
+- José Augusto de Barros Ardenghi
+
 ## Funcionalidades
 
 | Quem usa         | O que pode fazer                                                                                                                                                                  |
@@ -174,9 +181,9 @@ A conexão local com o PostgreSQL usa o usuário e a senha de desenvolvimento de
 Entre primeiro como administrador para cadastrar um membro. O membro publica o evento, o visitante se inscreve e o relatório mostra as inscrições. Use perfis de navegador separados para manter as sessões do administrador e do membro abertas. Abra uma janela privativa para testar como visitante e preencha o formulário com dados de teste.
 
 1. **Acesso ao painel.** Sem sessão, abra `/admin` e confirme o redirecionamento para `/admin/login`. Tente uma senha errada e confira a mensagem de erro. Entre com a conta inicial criada pelo `db:seed` e confirme que o painel abre.
-2. **Cadastro e permissões.** No painel, abra **Gerenciar usuários** e clique em **Adicionar usuário**. Cadastre a conta de membro. Entre com ela em outra janela, confirme o acesso ao painel e verifique que `/admin/usuarios` retorna acesso negado.
-3. **Publicação.** Como membro, clique em **Adicionar evento**. Informe o nome, o local e uma data e um horário futuros. Defina 2 vagas, marque **Inscrições abertas** e salve. Na janela privativa, procure o evento na página inicial (`/`) e teste os filtros por nome ou período em `/arquivo`. Abra o evento e confira os dados.
-4. **Inscrição.** Abra o formulário como visitante e informe nome, e-mail e um CPF válido de teste. Marque que estuda na UTFPR e confira se o formulário exige o RA. Preencha um RA numérico, envie a inscrição e veja se aparece a confirmação. Antes de preencher a segunda vaga, tente outra inscrição com o mesmo CPF ou RA. O sistema deve recusar a duplicata.
+2. **Cadastro e permissões.** Abra **Gerenciar usuários**, cadastre um membro em **Adicionar usuário** e procure a conta pelo e-mail. Entre como membro em outro perfil do navegador. Confirme que o painel abre e que `/admin/usuarios` retorna acesso negado.
+3. **Publicação.** Como membro, clique em **Adicionar evento**. Informe nome, local, data e horário futuros. Defina 2 vagas, marque **Inscrições abertas** e salve. Na janela privativa, procure o evento na página inicial (`/`) e teste os filtros por nome ou período em `/arquivo`. Abra os detalhes e confira os dados. Reduza a janela para cerca de 375 px e verifique se o menu abre pelo botão e se o conteúdo cabe na tela.
+4. **Inscrição.** Abra o formulário como visitante. Informe nome, e-mail e um CPF inválido e confirme que o formulário recusa a inscrição. Corrija o CPF com um valor de teste válido. Marque que estuda na UTFPR, confira se o formulário exige o RA e preencha um RA numérico. Envie e confira a confirmação. Antes de preencher a segunda vaga, tente outra inscrição com o mesmo CPF ou RA. O sistema deve recusar a inscrição repetida.
 5. **Vagas e relatório.** Faça uma segunda inscrição com CPF diferente. Teste a opção de visitante que não estuda na UTFPR, para a qual o formulário dispensa RA. Confira que o evento passa a exibir **Vagas esgotadas**. No painel, abra o evento e clique em **Baixar relatório CSV**. Confira os dois registros na lista e as colunas Nome, E-mail, CPF e RA no arquivo.
 6. **Edição, encerramento e cancelamento.** Atualize os dados do evento no painel, aumente o limite de vagas e desmarque **Inscrições abertas**. Confira a alteração na página pública e o encerramento das inscrições. Depois, use **Cancelar evento** e confirme que o evento saiu das listas públicas e que o painel ainda mostra os inscritos.
 7. **Inativação e reativação.** Com a sessão de membro aberta em outra janela, inative a conta em **Gerenciar usuários**. Recarregue o painel na sessão do membro e confirme que ele perdeu o acesso e que um novo login é recusado. Reative a conta pelo administrador e confirme que o membro volta a entrar. Use **Sair** para encerrar as sessões.
@@ -190,4 +197,10 @@ pnpm lint
 pnpm check
 ```
 
-O `pnpm test` executa os projetos Vitest de servidor, cliente e Storybook. Para explorar os componentes, rode `pnpm storybook` e abra <http://localhost:6006>. Para formatar os arquivos, use `pnpm format`. O workflow [Quality](.github/workflows/quality.yml) roda lint e checagem de tipos em todo pull request.
+O `pnpm test` executa três projetos do Vitest.
+
+- `server` roda no Node.js e cobre CPF, datas, disponibilidade de inscrições, validação de formulários e Turnstile.
+- `client` roda no Chromium e verifica componentes, incluindo os campos preenchidos da tela de login.
+- `storybook` também roda no Chromium e testa a renderização das stories.
+
+Para explorar os componentes, rode `pnpm storybook` e abra <http://localhost:6006>. Para formatar os arquivos, use `pnpm format`. O workflow [Quality](.github/workflows/quality.yml) roda lint e checagem de tipos em todo pull request.
