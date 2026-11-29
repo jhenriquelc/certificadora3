@@ -1,5 +1,7 @@
 # Certificadora 3
 
+[Vídeo: como instalar as ferramentas e executar o sistema](https://drive.google.com/file/d/1DVPWk5YvFT0p1zM4uQi6JFGfq2DSRFwt/view?usp=sharing)
+
 O site da equipe Meninas Digitais UTFPR-CP divulga os eventos do projeto de extensão no campus Cornélio Procópio. Visitantes se inscrevem pelo site e a equipe acompanha a lista de inscritos no painel.
 
 ## Equipe
