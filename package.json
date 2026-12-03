@@ -53,7 +53,7 @@
 		"flowbite-svelte": "^1.33.1",
 		"flowbite-svelte-blocks": "^2.1.0",
 		"flowbite-svelte-icons": "2.3.0",
-		"globals": "^17.6.0",
+		"globals": "^17.14.0",
 		"playwright": "^1.60.0",
 		"postgres": "^3.4.9",
 		"prettier": "^3.9.9",
